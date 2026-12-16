@@ -22,7 +22,7 @@
 
 - **Ultra-lightweight:** No Electron docks, no WebView2 widgets, no live video wallpapers.
 - **Zero screen cropping:** Thin floating taskbar pills and desktop-layer widgets that stay out of your way.
-- **Auto Game Mode:** Games launched from the **VAULT** Command Center (or right-click menu) automatically stop Rainmeter and restore everything when you exit. Manual toggle anytime with **`Ctrl + Alt + G`**.
+- **Auto Game Mode:** Games launched from the **VAULT** Command Center automatically stop Rainmeter and restore everything when you exit. Manual toggle anytime with **`Ctrl + Alt + G`**.
 - **100% Safe & Reversible:** Zero system file patches (`uxtheme`, etc.). One script restores stock Windows 11.
 
 ---
@@ -35,7 +35,6 @@ Measured live over a 16-second window on Windows 11 (Ryzen 7 5800H · RTX 3060 �
 |---|---:|---:|---:|---|
 | **[Windhawk](https://windhawk.net/)** (6 mods) | `3.63 MB` | `0.0000%` | `0.0000%` | Floating `#1e1e2e` taskbar pills, `#89b4fa` active border, translucent Start & Quick Settings, scroll volume |
 | **[Rainmeter](https://www.rainmeter.net/)** (5 skins) | `18.93 MB` | `0.0363%` | `0.0608%` | Hero Clock, Now Playing pill, Google Calendar, Glass Command Center (`C:/D:/E:` live bars), Game Mode pill |
-| **[Nilesoft Shell](https://nilesoft.org/)** | `0.00 MB` | `0.0000%` | `0.0000%` | Translucent Catppuccin context menu + instant Show/Hide Desktop Icons toggle |
 | **Wallpapers** | `0.00 MB` | `0.0000%` | `0.0000%` | Static dual-monitor Catppuccin Mocha wallpapers |
 | **Total (Desktop Mode)** | **`~22.56 MB`** | **`0.0363%`** | **`0.0608%`** | Full desktop experience |
 | **Total (Game Mode)** | **`~3.63 MB`** | **`0.0000%`** | **`0.0000%`** | Rainmeter stopped (`Ctrl + Alt + G`) |
@@ -49,7 +48,7 @@ Measured live over a 16-second window on Windows 11 (Ryzen 7 5800H · RTX 3060 �
 git clone https://github.com/YusufAlisan53/catppuccin-win11-rice.git
 cd catppuccin-win11-rice
 ```
-- **Apps:** Run `.\scripts\install.ps1 -InstallApps` in Step 2 (or `winget install Rainmeter.Rainmeter RamenSoftware.Windhawk Nilesoft.Shell`).
+- **Apps:** Run `.\scripts\install.ps1 -InstallApps` in Step 2 (or `winget install Rainmeter.Rainmeter RamenSoftware.Windhawk`).
 - **Font:** Install **[Inter & Inter Display](https://rsms.me/inter/)** (`.ttf` for all users).
 - **Media Pill Plugin (optional):** Put 64-bit `MediaPlayer.dll` from [i2002/RainmeterMediaPlayer](https://github.com/i2002/RainmeterMediaPlayer/releases) into `%APPDATA%\Rainmeter\Plugins\`.
 
@@ -59,7 +58,7 @@ Open **PowerShell as Administrator** inside the repo folder:
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\scripts\install.ps1
 ```
-*(Add `-InstallApps` to auto-install the 3 apps via `winget`, or `-SkipWallpaper` to keep your wallpaper.)*
+*(Add `-InstallApps` to auto-install Rainmeter & Windhawk via `winget`, or `-SkipWallpaper` to keep your wallpaper.)*
 
 ### 3. Paste Windhawk Configs
 Open **Windhawk**, install these 6 mods, and paste each JSON under **Advanced → Mod settings**:
@@ -110,7 +109,6 @@ catppuccin-win11-rice/
 ├── wallpapers/                # Primary & secondary Catppuccin Mocha wallpapers
 ├── windhawk/                  # 6 ready-to-paste Windhawk mod JSONs
 ├── rainmeter/CatppuccinMocha/ # @Resources (theme + user-config) + 5 skins
-├── nilesoft/                  # shell.nss, theme.nss, quick-access.nss
 ├── scripts/                   # install, rollback, toggle-game-mode, launch-game, sync-gcal, toggle-desktop-icons
 └── secrets/gcal_url.example.txt
 ```
@@ -124,7 +122,7 @@ catppuccin-win11-rice/
 **Sıfır ağırlık, maksimum ekran alanı ve oyun dostu performans** için tasarlanmış **Catppuccin Mocha** Windows 11 masaüstü kurulumu.
 
 - **Gerçek Kaynak Tüketimi:** Masaüstü modunda toplam **`~22.56 MB` RAM · `%0.0363` CPU · `%0.0608` GPU**. Oyun Modunda (`Ctrl + Alt + G`) **`~3.63 MB` RAM · `%0.0000` CPU · `%0.0000` GPU**.
-- **Otomatik Oyun Modu:** Sol üstteki **VAULT** menüsünden (veya sağ tık menüsünden) oyun açıldığında Rainmeter otomatik kapanır, oyundan çıkınca widget'lar kendiliğinden geri gelir.
+- **Otomatik Oyun Modu:** Sol üstteki **VAULT** menüsünden oyun açıldığında Rainmeter otomatik kapanır, oyundan çıkınca widget'lar kendiliğinden geri gelir.
 - **%100 Güvenli & Geri Alınabilir:** Hiçbir sistem dosyası yamalanmaz; tek script ile orijinal Windows 11'e dönülebilir.
 
 ### 3 Adımda Kurulum
@@ -142,7 +140,7 @@ catppuccin-win11-rice/
    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
    .\scripts\install.ps1 -InstallApps
    ```
-   *(Rainmeter, Windhawk ve Nilesoft Shell zaten kuruluysa `-InstallApps` yazmana gerek yok; duvar kağıdını korumak istersen `-SkipWallpaper` ekle.)*
+   *(Rainmeter ve Windhawk zaten kuruluysa `-InstallApps` yazmana gerek yok; duvar kağıdını korumak istersen `-SkipWallpaper` ekle.)*
 
 3. **Windhawk ayarlarını yapıştır:**
    Windhawk'ı aç, yukarıdaki tabloda yer alan 6 modu yükle ve [`windhawk/`](windhawk/) klasöründeki JSON dosyalarını her modun **Advanced → Mod settings** kısmına yapıştır.

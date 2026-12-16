@@ -2,8 +2,8 @@
 .SYNOPSIS
     Catppuccin Mocha Windows 11 Rice — Automated Safe Installer
 .DESCRIPTION
-    Sets up Rainmeter skins, Game Mode shortcut (Ctrl+Alt+G), Nilesoft Shell theme &
-    Quick Access menu, Google Calendar sync scaffolding, and Catppuccin wallpaper.
+    Sets up Rainmeter skins, Game Mode shortcut (Ctrl+Alt+G),
+    Google Calendar sync scaffolding, and Catppuccin wallpaper.
     Creates backups so scripts\rollback.ps1 can cleanly undo everything.
 .EXAMPLE
     .\scripts\install.ps1
@@ -27,16 +27,16 @@ Write-Host "=====================================================" -ForegroundCo
 
 # 1. Optional: Install core apps via winget
 if ($InstallApps) {
-    Write-Host "`n[1/6] Installing Rainmeter, Windhawk, and Nilesoft Shell via winget..." -ForegroundColor Yellow
-    foreach ($pkg in @("Rainmeter.Rainmeter", "RamenSoftware.Windhawk", "Nilesoft.Shell")) {
+    Write-Host "`n[1/5] Installing Rainmeter and Windhawk via winget..." -ForegroundColor Yellow
+    foreach ($pkg in @("Rainmeter.Rainmeter", "RamenSoftware.Windhawk")) {
         winget install --id $pkg --accept-source-agreements --accept-package-agreements
     }
 } else {
-    Write-Host "`n[1/6] Skipping winget installs (run with -InstallApps to auto-install apps)." -ForegroundColor DarkGray
+    Write-Host "`n[1/5] Skipping winget installs (run with -InstallApps to auto-install apps)." -ForegroundColor DarkGray
 }
 
 # 2. Backup current wallpaper & optionally apply Catppuccin Mocha wallpaper
-Write-Host "`n[2/6] Wallpaper setup..." -ForegroundColor Yellow
+Write-Host "`n[2/5] Wallpaper setup..." -ForegroundColor Yellow
 $curWp = (Get-ItemProperty "HKCU:\Control Panel\Desktop" -Name WallPaper -ErrorAction SilentlyContinue).WallPaper
 $origWpFile = Join-Path $RepoRoot "wallpapers\original-wallpaper.txt"
 if ($curWp -and -not (Test-Path $origWpFile)) {
@@ -60,7 +60,7 @@ public class RiceWallpaper {
 }
 
 # 3. Install Rainmeter Skins (UTF-16 LE for crisp Segoe Fluent Icons & Unicode)
-Write-Host "`n[3/6] Installing Rainmeter skins (CatppuccinMocha)..." -ForegroundColor Yellow
+Write-Host "`n[3/5] Installing Rainmeter skins (CatppuccinMocha)..." -ForegroundColor Yellow
 $rmSkinsDest = Join-Path $env:USERPROFILE "Documents\Rainmeter\Skins\CatppuccinMocha"
 $rmSkinsSrc  = Join-Path $RepoRoot "rainmeter\CatppuccinMocha"
 
@@ -153,33 +153,8 @@ LoadOrder=0
 [System.IO.File]::WriteAllText($rmIni, $layoutBlock, [System.Text.Encoding]::Unicode)
 Write-Host "  Configured Rainmeter layout (backup saved to Rainmeter.ini.bak)." -ForegroundColor Green
 
-# 4. Install Nilesoft Shell theme & Quick Access menu
-Write-Host "`n[4/6] Configuring Nilesoft Shell..." -ForegroundColor Yellow
-$nsDir = "C:\Program Files\Nilesoft Shell"
-if (Test-Path $nsDir) {
-    if ($IsAdmin) {
-        $nsBackup = Join-Path $RepoRoot "backups\nilesoft-original"
-        if (-not (Test-Path $nsBackup)) {
-            New-Item -ItemType Directory -Path $nsBackup -Force | Out-Null
-            Copy-Item (Join-Path $nsDir "shell.nss") $nsBackup -ErrorAction SilentlyContinue
-            Copy-Item (Join-Path $nsDir "imports\theme.nss") $nsBackup -ErrorAction SilentlyContinue
-        }
-        Copy-Item (Join-Path $RepoRoot "nilesoft\shell.nss") (Join-Path $nsDir "shell.nss") -Force
-        Copy-Item (Join-Path $RepoRoot "nilesoft\theme.nss") (Join-Path $nsDir "imports\theme.nss") -Force
-        $qaContent = [System.IO.File]::ReadAllText((Join-Path $RepoRoot "nilesoft\quick-access.nss"), [System.Text.Encoding]::UTF8)
-        $qaContent = $qaContent.Replace("{{RICE_DIR}}", $RepoRoot)
-        [System.IO.File]::WriteAllText((Join-Path $nsDir "imports\quick-access.nss"), $qaContent, [System.Text.Encoding]::UTF8)
-        & (Join-Path $nsDir "shell.exe") -register -restart -silent | Out-Null
-        Write-Host "  Applied Catppuccin Mocha context menu & Quick Access." -ForegroundColor Green
-    } else {
-        Write-Host "  [Skipped] Re-run PowerShell as Administrator to write into '$nsDir'." -ForegroundColor Magenta
-    }
-} else {
-    Write-Host "  [Not Installed] Install Nilesoft Shell first (winget install Nilesoft.Shell)." -ForegroundColor DarkGray
-}
-
-# 5. Create Autostart & Ctrl + Alt + G Game Mode Shortcut
-Write-Host "`n[5/6] Creating Game Mode hotkey (Ctrl+Alt+G) & Rainmeter autostart..." -ForegroundColor Yellow
+# 4. Create Autostart & Ctrl + Alt + G Game Mode Shortcut
+Write-Host "`n[4/5] Creating Game Mode hotkey (Ctrl+Alt+G) & Rainmeter autostart..." -ForegroundColor Yellow
 $wsh = New-Object -ComObject WScript.Shell
 $rmExe = "C:\Program Files\Rainmeter\Rainmeter.exe"
 if (Test-Path $rmExe) {
@@ -195,8 +170,8 @@ $scGame.WindowStyle = 7
 $scGame.Save()
 Write-Host "  Global Game Mode hotkey ready: Ctrl + Alt + G" -ForegroundColor Green
 
-# 6. Launch Rainmeter
-Write-Host "`n[6/6] Launching Rainmeter..." -ForegroundColor Yellow
+# 5. Launch Rainmeter
+Write-Host "`n[5/5] Launching Rainmeter..." -ForegroundColor Yellow
 if (Test-Path $rmExe) {
     Start-Process $rmExe
     Write-Host "  Rainmeter started!" -ForegroundColor Green

@@ -2,8 +2,8 @@
 .SYNOPSIS
     Safe One-Click Rollback Script (Restores Original Windows 11 State)
 .DESCRIPTION
-    Stops Rainmeter, unregisters Nilesoft Shell (restoring stock Windows 11 context menu),
-    removes autostart and Game Mode shortcuts, and restores your original wallpaper.
+    Stops Rainmeter, removes autostart and Game Mode shortcuts,
+    and restores your original wallpaper.
 #>
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -15,14 +15,7 @@ if (Get-Process -Name "Rainmeter" -ErrorAction SilentlyContinue) {
     Write-Host "[Stopped] Rainmeter" -ForegroundColor Yellow
 }
 
-# 2. Unregister Nilesoft Shell (restores native Windows 11 context menu)
-$nsExe = "C:\Program Files\Nilesoft Shell\shell.exe"
-if (Test-Path $nsExe) {
-    & $nsExe -unregister -silent | Out-Null
-    Write-Host "[Restored] Default Windows 11 context menu" -ForegroundColor Yellow
-}
-
-# 3. Clean autostart & Game Mode shortcut
+# 2. Clean autostart & Game Mode shortcut
 $startupDir   = [Environment]::GetFolderPath("Startup")
 $startMenuDir = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs"
 foreach ($sc in @(
@@ -35,7 +28,7 @@ foreach ($sc in @(
     }
 }
 
-# 4. Restore original wallpaper if saved by install.ps1
+# 3. Restore original wallpaper if saved by install.ps1
 $origWpFile = Join-Path $root "wallpapers\original-wallpaper.txt"
 if (Test-Path $origWpFile) {
     $origWp = (Get-Content $origWpFile -Raw).Trim()
